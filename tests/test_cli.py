@@ -19,6 +19,7 @@ def test_top_level_help():
     assert "eval" in result.output
     assert "blob" in result.output
     assert "info" in result.output
+    assert "infer" in result.output
 
 
 def test_info_help():

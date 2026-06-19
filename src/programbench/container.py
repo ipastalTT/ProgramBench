@@ -26,6 +26,7 @@ class ContainerEnvironment:
         executable: str = "docker",
         timeout: int = 30,
         cpus: int = 10,
+        keepalive: str = "2h",
         env: dict[str, str] | None = None,
         run_args: list[str] | None = None,
     ):
@@ -54,7 +55,7 @@ class ContainerEnvironment:
             *run_args,
             image,
             "sleep",
-            "2h",
+            keepalive,
         ]
         log.debug("Starting container: %s", " ".join(cmd))
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=DOCKER_RUN_TIMEOUT)
