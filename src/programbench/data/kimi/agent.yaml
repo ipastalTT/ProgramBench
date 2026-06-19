@@ -1,0 +1,20 @@
+version: 1
+agent:
+  name: "ProgramBench"
+  system_prompt_path: ./system.md
+  tools:
+    # Shell runs via `docker exec` in the cleanroom container.
+    - "programbench.infer.docker_shell:DockerShell"
+    # File tools resolve through DockerKaos (the current KAOS backend installed by
+    # programbench.infer.kimi_runner), so every read/write/glob targets the
+    # container filesystem -- never the host. Grep and ReadMediaFile are omitted
+    # because they bypass KAOS (host `rg` / host temp files) and would escape the
+    # container sandbox.
+    - "kimi_cli.tools.todo:SetTodoList"
+    - "kimi_cli.tools.file:ReadFile"
+    - "kimi_cli.tools.file:Glob"
+    - "kimi_cli.tools.file:WriteFile"
+    - "kimi_cli.tools.file:StrReplaceFile"
+    # Explicit completion tool: verifies compile.sh builds ./executable, records
+    # the submission, and ends the turn.
+    - "programbench.infer.submit_tool:Submit"
